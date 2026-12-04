@@ -31,6 +31,7 @@ export const STRINGS = {
       { id: 'routes', label: 'Popular Routes', href: '#routes' },
       { id: 'fleet', label: 'Our Cars', href: '#fleet' },
       { id: 'book', label: 'Book Taxi', href: '#book' },
+      { id: 'faq', label: 'FAQ', href: '#faq' },
       { id: 'contact', label: 'Contact', href: '#contact' },
     ],
     callButton: 'Call Now',
@@ -355,8 +356,10 @@ export const STRINGS = {
       destination: {
         label: 'Destination / Route',
         placeholder: 'Select a route or choose Other',
-        customLabel: 'Enter Custom Destination Route / City',
-        customPlaceholder: 'e.g., Indore to Shirdi, Dewas, Jaipur, Mumbai...',
+        customFromLabel: 'From (Starting City / Place)',
+        customFromPlaceholder: 'e.g., Indore, Dewas, Ujjain...',
+        customToLabel: 'To (Destination City / Place)',
+        customToPlaceholder: 'e.g., Ujjain, Shirdi, Jaipur, Mumbai...',
       },
       travelDate: {
         label: 'Travel Date',
@@ -401,7 +404,8 @@ export const STRINGS = {
     validation: {
       pickupRequired: 'Please enter your pickup address or landmark in Indore.',
       destinationRequired: 'Please select a destination route.',
-      customDestinationRequired: 'Please enter your custom destination route or city.',
+      customFromRequired: 'Please enter starting city or place (From).',
+      customToRequired: 'Please enter destination city or place (To).',
       dateRequired: 'Please select your travel date.',
       timeRequired: 'Please select your pickup time.',
       nameRequired: 'Please enter your full name.',
@@ -417,7 +421,7 @@ export const STRINGS = {
         passengerName: 'Passenger Name',
         phone: 'Contact Number',
         pickup: 'Pickup Location',
-        destination: 'Destination',
+        destination: 'Route / Destination',
         schedule: 'Date & Time',
         passengers: 'Passengers',
         vehicle: 'Selected Car',
@@ -432,6 +436,8 @@ export const STRINGS = {
       greeting: 'Hello Anamika Taxi! I would like to book a four-wheeler taxi.',
       pickupPrefix: 'Pickup Location',
       destinationPrefix: 'Destination',
+      fromPrefix: 'From',
+      toPrefix: 'To',
       datePrefix: 'Travel Date',
       timePrefix: 'Pickup Time',
       passengersPrefix: 'Passengers',
@@ -472,6 +478,59 @@ export const STRINGS = {
         title: 'Instant WhatsApp Assistance',
         description:
           'Direct communication with zero middlemen — quick quotes, flexible itinerary changes, and 24/7 trip support.',
+      },
+    ],
+  },
+
+  faqSection: {
+    eyebrow: 'Frequently Asked Questions',
+    title: 'Common Taxi Booking Questions',
+    subtitle:
+      'Quick answers about fares, pickups, temple darshan packages, and outstation cab rentals from Indore.',
+    helpNote: 'Still have a question about your route or custom trip?',
+    helpCta: 'Ask Us on WhatsApp',
+    items: [
+      {
+        id: 'how-to-book',
+        question: 'How can I book a four-wheeler taxi with Anamika Taxi?',
+        answer:
+          'Fill out the booking form above with your pickup location, route, date, time, and contact details, then click Confirm Booking Request or Book Directly on WhatsApp. You can also call or WhatsApp us directly on +91 70899 90233.',
+      },
+      {
+        id: 'pickup-locations',
+        question: 'Do you provide 24/7 pickup from Indore Airport, Railway Station, and home?',
+        answer:
+          'Yes, our cabs operate 24 hours a day, 7 days a week across Indore — including early-morning pickups for Ujjain Bhasma Aarti, late-night Devi Ahilya Bai Holkar Airport arrivals, and Indore Junction railway station transfers.',
+      },
+      {
+        id: 'custom-routes',
+        question: 'Can I book a custom route or combine multiple temples in one trip?',
+        answer:
+          'Absolutely. You can select "Other (Enter Custom Destination)" or "Indore to All Over India" in the booking form and enter your exact From and To locations, or request a combined circuit like Ujjain + Omkareshwar + Maheshwar + Mandu.',
+      },
+      {
+        id: 'car-options',
+        question: 'Which four-wheeler cars are available for rent?',
+        answer:
+          'We offer clean, air-conditioned Swift Dzire / Compact Sedans (4 passengers), Honda City / Executive Sedans (4 passengers), Maruti Ertiga Family MPVs (6–7 passengers), and Toyota Innova Crysta (7 passengers) for long-distance comfort.',
+      },
+      {
+        id: 'fare-tolls',
+        question: 'Are toll taxes, parking, and state taxes included in the fare?',
+        answer:
+          'We share transparent pricing upfront before confirming your cab. Depending on whether you choose a fixed darshan package or per-kilometer outstation billing, toll, parking, and interstate border taxes are clearly itemized with no hidden fees.',
+      },
+      {
+        id: 'advance-payment',
+        question: 'Do I need to pay online in advance to request a taxi?',
+        answer:
+          'No advance payment is required to submit a booking request or get a fare quote. Once cab availability and fare are confirmed on WhatsApp or call, our team shares simple booking confirmation details.',
+      },
+      {
+        id: 'cancel-reschedule',
+        question: 'Can I reschedule or modify my trip timing after booking?',
+        answer:
+          'Yes. If your train, flight, or darshan schedule changes, simply call or message us on +91 70899 90233 ahead of pickup time and we will adjust your cab timing accordingly.',
       },
     ],
   },

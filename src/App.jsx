@@ -3,6 +3,7 @@ import { BookingForm } from './components/BookingForm';
 import { BookingModal } from './components/BookingModal';
 import { CarFleet } from './components/CarFleet';
 import { ContactSection } from './components/ContactSection';
+import { FaqSection } from './components/FaqSection';
 import { Footer } from './components/Footer';
 import { Hero } from './components/Hero';
 import { Navbar } from './components/Navbar';
@@ -61,6 +62,8 @@ export default function App() {
         />
 
         <WhyChooseUs />
+
+        <FaqSection />
 
         <ContactSection />
       </main>

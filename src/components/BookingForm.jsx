@@ -38,7 +38,8 @@ export function BookingForm({
 
   const [formState, setFormState] = useState({
     pickupLocation: '',
-    customDestination: '',
+    customFrom: '',
+    customTo: '',
     travelDate: getTodayDateString(),
     travelTime: '08:00',
     passengers: fields.passengers.options[3],
@@ -49,7 +50,7 @@ export function BookingForm({
 
   const [errors, setErrors] = useState({});
 
-  const requiresCustomDestination =
+  const requiresCustomRoute =
     selectedRoute === allIndiaRouteName || selectedRoute === otherRouteOption;
 
   const updateField = (key, value) => {
@@ -65,10 +66,17 @@ export function BookingForm({
 
   const handleRouteSelect = (routeValue) => {
     onRouteChange(routeValue);
-    if (errors.customDestination) {
+    if (routeValue === allIndiaRouteName) {
+      setFormState((prev) => ({
+        ...prev,
+        customFrom: prev.customFrom || 'Indore',
+      }));
+    }
+    if (errors.customFrom || errors.customTo) {
       setErrors((prev) => {
         const next = { ...prev };
-        delete next.customDestination;
+        delete next.customFrom;
+        delete next.customTo;
         return next;
       });
     }
@@ -85,8 +93,12 @@ export function BookingForm({
       nextErrors.destination = validation.destinationRequired;
     }
 
-    if (requiresCustomDestination && !formState.customDestination.trim()) {
-      nextErrors.customDestination = validation.customDestinationRequired;
+    if (requiresCustomRoute && !formState.customFrom.trim()) {
+      nextErrors.customFrom = validation.customFromRequired;
+    }
+
+    if (requiresCustomRoute && !formState.customTo.trim()) {
+      nextErrors.customTo = validation.customToRequired;
     }
 
     if (!formState.travelDate) {
@@ -138,7 +150,8 @@ export function BookingForm({
   const handleReset = () => {
     setFormState({
       pickupLocation: '',
-      customDestination: '',
+      customFrom: '',
+      customTo: '',
       travelDate: getTodayDateString(),
       travelTime: '08:00',
       passengers: fields.passengers.options[3],
@@ -151,7 +164,8 @@ export function BookingForm({
 
   const summaryDestination = resolveDestinationDisplay(
     selectedRoute,
-    formState.customDestination,
+    formState.customFrom,
+    formState.customTo,
   );
 
   return (
@@ -242,7 +256,7 @@ export function BookingForm({
                 )}
               </div>
 
-              <div className={`form-field ${requiresCustomDestination ? '' : 'form-field--full'}`}>
+              <div className="form-field form-field--full">
                 <label htmlFor="destination" className="form-field__label">
                   <MapPinIcon size={15} />
                   <span>{fields.destination.label}</span>
@@ -265,23 +279,44 @@ export function BookingForm({
                 )}
               </div>
 
-              {requiresCustomDestination && (
-                <div className="form-field">
-                  <label htmlFor="customDestination" className="form-field__label">
-                    <span>{fields.destination.customLabel}</span>
-                  </label>
-                  <input
-                    id="customDestination"
-                    type="text"
-                    className={`form-field__input ${errors.customDestination ? 'form-field__input--error' : ''}`}
-                    placeholder={fields.destination.customPlaceholder}
-                    value={formState.customDestination}
-                    onChange={(e) => updateField('customDestination', e.target.value)}
-                  />
-                  {errors.customDestination && (
-                    <span className="form-field__error">{errors.customDestination}</span>
-                  )}
-                </div>
+              {requiresCustomRoute && (
+                <>
+                  <div className="form-field">
+                    <label htmlFor="customFrom" className="form-field__label">
+                      <MapPinIcon size={15} />
+                      <span>{fields.destination.customFromLabel}</span>
+                    </label>
+                    <input
+                      id="customFrom"
+                      type="text"
+                      className={`form-field__input ${errors.customFrom ? 'form-field__input--error' : ''}`}
+                      placeholder={fields.destination.customFromPlaceholder}
+                      value={formState.customFrom}
+                      onChange={(e) => updateField('customFrom', e.target.value)}
+                    />
+                    {errors.customFrom && (
+                      <span className="form-field__error">{errors.customFrom}</span>
+                    )}
+                  </div>
+
+                  <div className="form-field">
+                    <label htmlFor="customTo" className="form-field__label">
+                      <MapPinIcon size={15} />
+                      <span>{fields.destination.customToLabel}</span>
+                    </label>
+                    <input
+                      id="customTo"
+                      type="text"
+                      className={`form-field__input ${errors.customTo ? 'form-field__input--error' : ''}`}
+                      placeholder={fields.destination.customToPlaceholder}
+                      value={formState.customTo}
+                      onChange={(e) => updateField('customTo', e.target.value)}
+                    />
+                    {errors.customTo && (
+                      <span className="form-field__error">{errors.customTo}</span>
+                    )}
+                  </div>
+                </>
               )}
 
               <div className="form-field">

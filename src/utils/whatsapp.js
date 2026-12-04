@@ -13,52 +13,73 @@ export function buildWhatsAppUrl(message) {
 /**
  * Resolves the display destination string for custom "Other" or "All Over India" bookings.
  * @param {string} destination - Selected route option.
- * @param {string} customDestination - Manually entered custom destination.
- * @returns {string} Display destination.
+ * @param {string} customFrom - Starting city/place when custom route is selected.
+ * @param {string} customTo - Destination city/place when custom route is selected.
+ * @returns {string} Clean display route string.
  */
-export function resolveDestinationDisplay(destination, customDestination) {
-  const trimmedCustom = customDestination ? customDestination.trim() : '';
+export function resolveDestinationDisplay(destination, customFrom, customTo) {
+  const from = customFrom ? customFrom.trim() : '';
+  const to = customTo ? customTo.trim() : '';
   const { otherRouteOption } = STRINGS.bookingSection;
   const { allIndiaRouteName } = STRINGS.routesSection;
 
-  if (destination === otherRouteOption && trimmedCustom) {
-    return `${otherRouteOption}: ${trimmedCustom}`;
-  }
-
-  if (destination === allIndiaRouteName && trimmedCustom) {
-    return `${destination} (${trimmedCustom})`;
+  if (destination === otherRouteOption || destination === allIndiaRouteName) {
+    if (from && to) {
+      return `${from} to ${to}`;
+    }
+    if (to) {
+      return `Indore to ${to}`;
+    }
+    if (from) {
+      return from;
+    }
   }
 
   return destination;
 }
 
 /**
- * Formats booking form fields into a structured WhatsApp message using centralized strings.
+ * Formats booking form fields into a clean, readable WhatsApp message using centralized strings.
  * @param {object} booking - Booking details object.
  * @returns {string} Formatted multi-line message.
  */
 export function formatBookingWhatsAppMessage(booking) {
-  const { whatsappTemplate } = STRINGS.bookingSection;
+  const { whatsappTemplate, otherRouteOption } = STRINGS.bookingSection;
+  const { allIndiaRouteName } = STRINGS.routesSection;
+  const isCustomRoute =
+    booking.destination === otherRouteOption || booking.destination === allIndiaRouteName;
+
   const destinationDisplay = resolveDestinationDisplay(
     booking.destination,
-    booking.customDestination,
+    booking.customFrom,
+    booking.customTo,
   );
 
   const lines = [
     whatsappTemplate.greeting,
     '',
-    `*${whatsappTemplate.namePrefix}:* ${booking.customerName}`,
-    `*${whatsappTemplate.phonePrefix}:* ${booking.phoneNumber}`,
-    `*${whatsappTemplate.pickupPrefix}:* ${booking.pickupLocation}`,
-    `*${whatsappTemplate.destinationPrefix}:* ${destinationDisplay}`,
-    `*${whatsappTemplate.datePrefix}:* ${booking.travelDate}`,
-    `*${whatsappTemplate.timePrefix}:* ${booking.travelTime}`,
-    `*${whatsappTemplate.passengersPrefix}:* ${booking.passengers}`,
-    `*${whatsappTemplate.carPrefix}:* ${booking.carType}`,
+    `${whatsappTemplate.namePrefix}: ${booking.customerName}`,
+    `${whatsappTemplate.phonePrefix}: ${booking.phoneNumber}`,
+    `${whatsappTemplate.pickupPrefix}: ${booking.pickupLocation}`,
+    `${whatsappTemplate.destinationPrefix}: ${destinationDisplay}`,
   ];
 
+  if (isCustomRoute && booking.customFrom?.trim() && booking.customTo?.trim()) {
+    lines.push(
+      `${whatsappTemplate.fromPrefix}: ${booking.customFrom.trim()}`,
+      `${whatsappTemplate.toPrefix}: ${booking.customTo.trim()}`,
+    );
+  }
+
+  lines.push(
+    `${whatsappTemplate.datePrefix}: ${booking.travelDate}`,
+    `${whatsappTemplate.timePrefix}: ${booking.travelTime}`,
+    `${whatsappTemplate.passengersPrefix}: ${booking.passengers}`,
+    `${whatsappTemplate.carPrefix}: ${booking.carType}`,
+  );
+
   if (booking.notes && booking.notes.trim()) {
-    lines.push(`*${whatsappTemplate.notesPrefix}:* ${booking.notes.trim()}`);
+    lines.push(`${whatsappTemplate.notesPrefix}: ${booking.notes.trim()}`);
   }
 
   lines.push('', whatsappTemplate.closing);

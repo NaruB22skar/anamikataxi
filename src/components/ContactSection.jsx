@@ -23,7 +23,7 @@ export function ContactSection() {
   };
 
   return (
-    <section id="contact" className="section section--alt">
+    <section id="contact" className="section">
       <div className="container">
         <SectionHeader
           eyebrow={contactSection.eyebrow}

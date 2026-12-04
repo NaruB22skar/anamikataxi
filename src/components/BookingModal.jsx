@@ -14,7 +14,8 @@ export function BookingModal({ booking, onClose }) {
   const whatsappHref = buildWhatsAppUrl(formatBookingWhatsAppMessage(booking));
   const destinationValue = resolveDestinationDisplay(
     booking.destination,
-    booking.customDestination,
+    booking.customFrom,
+    booking.customTo,
   );
 
   return (
