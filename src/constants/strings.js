@@ -17,6 +17,8 @@ export const STRINGS = {
     phoneRaw: '+917089990233',
     whatsappNumber: '917089990233',
     email: 'bookings@anamikataxi.in',
+    addressLine1: 'Surya Dev Nagar, Gopur Square',
+    addressLine2: 'Indore, Madhya Pradesh',
     serviceHours: 'Open 24 Hours • 7 Days a Week',
     dispatchNote: 'Instant confirmation via Call & WhatsApp',
   },
@@ -29,6 +31,7 @@ export const STRINGS = {
       { id: 'routes', label: 'Popular Routes', href: '#routes' },
       { id: 'fleet', label: 'Our Cars', href: '#fleet' },
       { id: 'book', label: 'Book Taxi', href: '#book' },
+      { id: 'faq', label: 'FAQ', href: '#faq' },
       { id: 'contact', label: 'Contact', href: '#contact' },
     ],
     callButton: 'Call Now',
@@ -40,7 +43,7 @@ export const STRINGS = {
     titleLine1: 'Comfortable Four-Wheeler Taxis',
     titleHighlight: 'From Indore to Everywhere',
     subtitle:
-      'Book clean, air-conditioned cabs with experienced local chauffeurs for Ujjain, Omkareshwar, Baglamukhi, Maheshwar, Mandu, and outstation journeys across India.',
+      'Book clean, air-conditioned cabs with experienced local chauffeurs for Ujjain, Omkareshwar, Baglamukhi, Maheshwar, Mandu, Trimbakeshwar, Khatushyam, Bhopal, and outstation journeys across India.',
     primaryCta: 'Book Your Taxi Now',
     secondaryCta: 'Chat on WhatsApp',
     exploreRoutesCta: 'View Popular Routes',
@@ -53,7 +56,7 @@ export const STRINGS = {
       { id: 'pricing', label: 'Transparent No-Hidden-Cost Fares' },
     ],
     stats: [
-      { value: '6+', label: 'Core Temple & Heritage Circuits' },
+      { value: '15+', label: 'Popular Pilgrimage & City Routes' },
       { value: '24/7', label: 'Pickup & WhatsApp Support' },
       { value: 'Pan-India', label: 'Outstation Cab Coverage' },
     ],
@@ -63,12 +66,13 @@ export const STRINGS = {
     eyebrow: 'Popular Destinations',
     title: 'Signature Taxi Routes from Indore',
     subtitle:
-      'Choose from our most requested spiritual darshan circuits, heritage day trips, and all-India highway tours with doorstep pickup.',
+      'Choose from our spiritual darshan circuits, nearby nature & waterfall escapes, intercity drops, and all-India highway tours with doorstep pickup.',
     distanceLabel: 'Distance',
     durationLabel: 'Travel Time',
     tripTypeLabel: 'Trip Type',
     bookRouteButton: 'Book This Route',
     selectedRouteBadge: 'Selected',
+    allIndiaRouteName: 'Indore to All Over India',
     routes: [
       {
         id: 'indore-ujjain',
@@ -133,7 +137,124 @@ export const STRINGS = {
         description:
           'Discover Jahaz Mahal, Hindola Mahal, Baz Bahadur’s Palace, and Rani Roopmati Pavilion perched across the lush Malwa plateau.',
         imageKey: 'mandu',
-        imageAlt: 'Jahaz Mahal heritage palace reflected in water at Mandu',
+        imageAlt: 'Jahaz Mahal heritage palace at Mandu',
+      },
+      {
+        id: 'indore-trimbakeshwar',
+        name: 'Indore to Trimbakeshwar, Maharashtra',
+        shortName: 'Trimbakeshwar Jyotirlinga',
+        distance: '420 km',
+        duration: '8 hrs',
+        tripType: 'Outstation / Multi-Day',
+        badge: 'Jyotirlinga Yatra',
+        description:
+          'Comfortable highway cab service from Indore to Trimbakeshwar Jyotirlinga near Nashik, with optional Shirdi or Panchavati stops.',
+        imageKey: 'trimbakeshwar',
+        imageAlt: 'Shri Trimbakeshwar Shiva Temple in Nashik, Maharashtra',
+      },
+      {
+        id: 'indore-khatushyam',
+        name: 'Indore to Khatushyam',
+        shortName: 'Khatu Shyam Ji, Rajasthan',
+        distance: '630 km',
+        duration: '11 hrs',
+        tripType: 'Pilgrimage Round Trip',
+        badge: 'Rajasthan Darshan',
+        description:
+          'Safe long-distance AC four-wheeler taxis for Khatu Shyam Ji Temple darshan in Sikar, Rajasthan, with Salasar Balaji circuit options.',
+        imageKey: 'khatushyam',
+        imageAlt: 'Khatu Shyam Ji Temple in Rajasthan',
+      },
+      {
+        id: 'indore-savriyaseth',
+        name: 'Indore to Savriyaseth (Sanwariya Seth)',
+        shortName: 'Sanwariya Seth, Chittorgarh',
+        distance: '300 km',
+        duration: '5.5 hrs',
+        tripType: 'Round Trip / Overnight',
+        badge: 'Shrine Special',
+        description:
+          'Smooth Neemuch–Chittorgarh highway rides from Indore to Shri Sanwariya Seth Ji Temple (Mandaphia) for family and group darshan.',
+        imageKey: 'savriyaseth',
+        imageAlt: 'Shri Sanwariya Seth Ji Temple in Chittorgarh',
+      },
+      {
+        id: 'indore-lotus-valley',
+        name: 'Indore to Lotus Valley',
+        shortName: 'Gulawat Lotus Valley',
+        distance: '26 km',
+        duration: '45 mins',
+        tripType: 'Half-Day / Morning Escape',
+        badge: 'Nature Spot',
+        description:
+          'Quick morning or sunset cab trip to Gulawat Lotus Valley near Hatod — bamboo groves, wooden bridge, and scenic lakeside views.',
+        imageKey: 'lotusvalley',
+        imageAlt: 'Blooming lotus pond representing Lotus Valley near Indore',
+      },
+      {
+        id: 'indore-jam-gate',
+        name: 'Indore to Jam Gate',
+        shortName: 'Jam Gate (Vindhya Hills)',
+        distance: '52 km',
+        duration: '1.5 hrs',
+        tripType: 'Sunrise / Weekend Drive',
+        badge: 'Scenic Hill Pass',
+        description:
+          'Relaxing hillside getaway to historic Jam Gate built by Rani Ahilyabai Holkar, famous for misty Vindhya valley sunrises and views.',
+        imageKey: 'jamgate',
+        imageAlt: 'Historic Jam Gate overlook in the Vindhya hills near Indore',
+      },
+      {
+        id: 'indore-patalpani',
+        name: 'Indore to Patalpani',
+        shortName: 'Patalpani Waterfall',
+        distance: '36 km',
+        duration: '1 hr',
+        tripType: 'Half-Day Sightseeing',
+        badge: 'Waterfall Trip',
+        description:
+          'Convenient cab hire to Patalpani Waterfall near Mhow for refreshing family outings, viewpoint walks, and Kalakund valley scenery.',
+        imageKey: 'patalpani',
+        imageAlt: 'Patalpani Waterfall cascading near Indore',
+      },
+      {
+        id: 'indore-bhopal',
+        name: 'Indore to Bhopal',
+        shortName: 'Bhopal (City of Lakes)',
+        distance: '195 km',
+        duration: '3.5 hrs',
+        tripType: 'One-Way / Same-Day Return',
+        badge: 'Expressway Drop',
+        description:
+          'Fast, punctual intercity cabs via Indore–Bhopal expressway for airport drops, corporate visits, Upper Lake, and Bhojpur trips.',
+        imageKey: 'bhopal',
+        imageAlt: 'Upper Lake Bhojtal in Bhopal, Madhya Pradesh',
+      },
+      {
+        id: 'indore-burhanpur',
+        name: 'Indore to Burhanpur',
+        shortName: 'Burhanpur Heritage City',
+        distance: '185 km',
+        duration: '4.5 hrs',
+        tripType: 'One-Way / Heritage Tour',
+        badge: 'Historic City',
+        description:
+          'Reliable four-wheeler cabs from Indore to Burhanpur covering Shahi Qila, Asirgarh Fort, Dargah-e-Hakimi, and Tapti riverfront.',
+        imageKey: 'burhanpur',
+        imageAlt: 'Historic Shahi Qila palace in Burhanpur, Madhya Pradesh',
+      },
+      {
+        id: 'indore-nepanagar',
+        name: 'Indore to Nepanagar',
+        shortName: 'Nepanagar (Nimar)',
+        distance: '205 km',
+        duration: '5 hrs',
+        tripType: 'One-Way / Business & Family',
+        badge: 'Direct Cab',
+        description:
+          'Direct comfortable taxi service from Indore to Nepanagar via Khandwa–Asirgarh route for family visits and industrial travel.',
+        imageKey: 'nepanagar',
+        imageAlt: 'Asirgarh hill fortress along the Burhanpur–Nepanagar corridor',
       },
       {
         id: 'indore-all-india',
@@ -144,7 +265,7 @@ export const STRINGS = {
         tripType: 'One-Way / Multi-City Tour',
         badge: 'Pan-India Service',
         description:
-          'Travel anywhere across India from Indore — Bhopal, Pachmarhi, Jaipur, Udaipur, Agra, Delhi, Mumbai, Pune, or custom family tour itineraries.',
+          'Travel anywhere across India from Indore — Jaipur, Udaipur, Shirdi, Pune, Mumbai, Delhi, Agra, Pachmarhi, or custom family tour itineraries.',
         imageKey: 'india',
         imageAlt: 'Iconic Indian heritage landmark representing nationwide outstation taxi travel',
       },
@@ -226,16 +347,19 @@ export const STRINGS = {
     panelBadge: 'Fast Dispatch • Indore',
     panelTitle: 'Trip & Passenger Details',
     panelSubtitle: 'No advance payment required to request a quote or reserve your cab.',
+    otherRouteOption: 'Other (Enter Custom Destination)',
     fields: {
       pickupLocation: {
         label: 'Pickup Location',
-        placeholder: 'e.g., Vijay Nagar / Indore Airport / Railway Station',
+        placeholder: 'e.g., Surya Dev Nagar / Gopur Square / Indore Airport',
       },
       destination: {
         label: 'Destination / Route',
-        placeholder: 'Select a route or choose custom destination',
-        customLabel: 'Enter Custom City / Destination (All Over India)',
-        customPlaceholder: 'e.g., Jaipur, Bhopal, Mumbai, Pachmarhi...',
+        placeholder: 'Select a route or choose Other',
+        customFromLabel: 'From (Starting City / Place)',
+        customFromPlaceholder: 'e.g., Indore, Dewas, Ujjain...',
+        customToLabel: 'To (Destination City / Place)',
+        customToPlaceholder: 'e.g., Ujjain, Shirdi, Jaipur, Mumbai...',
       },
       travelDate: {
         label: 'Travel Date',
@@ -272,7 +396,6 @@ export const STRINGS = {
         placeholder: 'e.g., Round trip, child seat, early morning Bhasma Aarti pickup',
       },
     },
-    customRouteValue: 'custom-india',
     buttons: {
       submitBooking: 'Confirm Booking Request',
       bookViaWhatsApp: 'Book Directly on WhatsApp',
@@ -281,7 +404,8 @@ export const STRINGS = {
     validation: {
       pickupRequired: 'Please enter your pickup address or landmark in Indore.',
       destinationRequired: 'Please select a destination route.',
-      customDestinationRequired: 'Please enter your custom All-India destination city.',
+      customFromRequired: 'Please enter starting city or place (From).',
+      customToRequired: 'Please enter destination city or place (To).',
       dateRequired: 'Please select your travel date.',
       timeRequired: 'Please select your pickup time.',
       nameRequired: 'Please enter your full name.',
@@ -297,7 +421,7 @@ export const STRINGS = {
         passengerName: 'Passenger Name',
         phone: 'Contact Number',
         pickup: 'Pickup Location',
-        destination: 'Destination',
+        destination: 'Route / Destination',
         schedule: 'Date & Time',
         passengers: 'Passengers',
         vehicle: 'Selected Car',
@@ -312,6 +436,8 @@ export const STRINGS = {
       greeting: 'Hello Anamika Taxi! I would like to book a four-wheeler taxi.',
       pickupPrefix: 'Pickup Location',
       destinationPrefix: 'Destination',
+      fromPrefix: 'From',
+      toPrefix: 'To',
       datePrefix: 'Travel Date',
       timePrefix: 'Pickup Time',
       passengersPrefix: 'Passengers',
@@ -356,6 +482,59 @@ export const STRINGS = {
     ],
   },
 
+  faqSection: {
+    eyebrow: 'Frequently Asked Questions',
+    title: 'Common Taxi Booking Questions',
+    subtitle:
+      'Quick answers about fares, pickups, temple darshan packages, and outstation cab rentals from Indore.',
+    helpNote: 'Still have a question about your route or custom trip?',
+    helpCta: 'Ask Us on WhatsApp',
+    items: [
+      {
+        id: 'how-to-book',
+        question: 'How can I book a four-wheeler taxi with Anamika Taxi?',
+        answer:
+          'Fill out the booking form above with your pickup location, route, date, time, and contact details, then click Confirm Booking Request or Book Directly on WhatsApp. You can also call or WhatsApp us directly on +91 70899 90233.',
+      },
+      {
+        id: 'pickup-locations',
+        question: 'Do you provide 24/7 pickup from Indore Airport, Railway Station, and home?',
+        answer:
+          'Yes, our cabs operate 24 hours a day, 7 days a week across Indore — including early-morning pickups for Ujjain Bhasma Aarti, late-night Devi Ahilya Bai Holkar Airport arrivals, and Indore Junction railway station transfers.',
+      },
+      {
+        id: 'custom-routes',
+        question: 'Can I book a custom route or combine multiple temples in one trip?',
+        answer:
+          'Absolutely. You can select "Other (Enter Custom Destination)" or "Indore to All Over India" in the booking form and enter your exact From and To locations, or request a combined circuit like Ujjain + Omkareshwar + Maheshwar + Mandu.',
+      },
+      {
+        id: 'car-options',
+        question: 'Which four-wheeler cars are available for rent?',
+        answer:
+          'We offer clean, air-conditioned Swift Dzire / Compact Sedans (4 passengers), Honda City / Executive Sedans (4 passengers), Maruti Ertiga Family MPVs (6–7 passengers), and Toyota Innova Crysta (7 passengers) for long-distance comfort.',
+      },
+      {
+        id: 'fare-tolls',
+        question: 'Are toll taxes, parking, and state taxes included in the fare?',
+        answer:
+          'We share transparent pricing upfront before confirming your cab. Depending on whether you choose a fixed darshan package or per-kilometer outstation billing, toll, parking, and interstate border taxes are clearly itemized with no hidden fees.',
+      },
+      {
+        id: 'advance-payment',
+        question: 'Do I need to pay online in advance to request a taxi?',
+        answer:
+          'No advance payment is required to submit a booking request or get a fare quote. Once cab availability and fare are confirmed on WhatsApp or call, our team shares simple booking confirmation details.',
+      },
+      {
+        id: 'cancel-reschedule',
+        question: 'Can I reschedule or modify my trip timing after booking?',
+        answer:
+          'Yes. If your train, flight, or darshan schedule changes, simply call or message us on +91 70899 90233 ahead of pickup time and we will adjust your cab timing accordingly.',
+      },
+    ],
+  },
+
   contactSection: {
     eyebrow: '24/7 Booking Desk',
     title: 'Ready to Plan Your Next Trip?',
@@ -379,8 +558,8 @@ export const STRINGS = {
       {
         id: 'office',
         title: 'Indore Dispatch Office',
-        value: 'Vijay Nagar Square, AB Road',
-        subtext: 'Indore, Madhya Pradesh 452010',
+        value: 'Surya Dev Nagar, Gopur Square',
+        subtext: 'Indore, Madhya Pradesh',
         actionLabel: 'Book Online Above',
       },
       {
@@ -399,7 +578,7 @@ export const STRINGS = {
 
   footer: {
     description:
-      'Anamika Taxi offers dependable four-wheeler cab rentals from Indore to Ujjain, Omkareshwar, Baglamukhi, Maheshwar, Mandu, and destinations all over India.',
+      'Anamika Taxi offers dependable four-wheeler cab rentals from Indore to Ujjain, Omkareshwar, Baglamukhi, Maheshwar, Mandu, Trimbakeshwar, Khatushyam, Bhopal, Burhanpur, and destinations all over India.',
     quickLinksHeading: 'Quick Links',
     routesHeading: 'Top Routes',
     contactHeading: 'Contact Indore Desk',

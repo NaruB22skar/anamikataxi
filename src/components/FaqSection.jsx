@@ -7,8 +7,13 @@ import './FaqSection.css';
 
 export function FaqSection() {
   const { faqSection, whatsappFloat } = STRINGS;
-  const [openId, setOpenId] = useState(faqSection.items[0]?.id ?? null);
+  const faqItems = faqSection?.items ?? [];
+  const [openId, setOpenId] = useState(faqItems[0]?.id ?? null);
   const whatsappHref = buildWhatsAppUrl(whatsappFloat.defaultMessage);
+
+  if (faqItems.length === 0) {
+    return null;
+  }
 
   const toggleItem = (id) => {
     setOpenId((prev) => (prev === id ? null : id));
@@ -24,7 +29,7 @@ export function FaqSection() {
         />
 
         <div className="faq-list">
-          {faqSection.items.map((item) => {
+          {faqItems.map((item) => {
             const isOpen = openId === item.id;
             const panelId = `faq-panel-${item.id}`;
             const buttonId = `faq-button-${item.id}`;
